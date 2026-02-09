@@ -1,0 +1,363 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.vscode-container {
+    width: 100%;
+    max-width: 1000px;
+    height: 700px;
+    background: #252526;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* Боковая панель */
+.sidebar {
+    width: 250px;
+    background: #333333;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.explorer h3, .debug-panel h3 {
+    color: #cccccc;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.explorer ul {
+    list-style: none;
+}
+
+.explorer li {
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.explorer li.active {
+    background: #2a2d2e;
+    color: #ffffff;
+}
+
+.explorer li:hover:not(.active) {
+    background: #2a2d2e;
+}
+
+.problem {
+    padding: 6px 10px;
+    font-size: 13px;
+    border-left: 3px solid #f14c4c;
+    margin-bottom: 5px;
+    background: #2a2d2e;
+    border-radius: 0 4px 4px 0;
+}
+
+.problem .line {
+    color: #3794ff;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+/* Основная область */
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tabs {
+    display: flex;
+    background: #2d2d2d;
+    border-bottom: 1px solid #454545;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: #2d2d2d;
+    border-right: 1px solid #454545;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.tab.active {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+.editor {
+    flex: 1;
+    display: flex;
+    background: #1e1e1e;
+    overflow: hidden;
+}
+
+.line-numbers {
+    padding: 10px;
+    background: #1e1e1e;
+    color: #858585;
+    text-align: right;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    user-select: none;
+}
+
+.line-numbers span {
+    display: block;
+    padding-right: 10px;
+}
+
+.code-area {
+    flex: 1;
+    padding: 10px 0;
+    overflow: auto;
+}
+
+.code-area pre {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    font-family: 'Consolas', monospace;
+}
+
+/* Панель исправления */
+.fix-panel {
+    background: #252526;
+    padding: 15px;
+    border-top: 1px solid #454545;
+}
+
+.fix-panel h3 {
+    color: #cccccc;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bug-item {
+    margin-bottom: 15px;
+}
+
+.bug-item label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #d4d4d4;
+}
+
+.bug-item select {
+    width: 100%;
+    padding: 8px 12px;
+    background: #3c3c3c;
+    color: #d4d4d4;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.bug-item select:focus {
+    outline: none;
+    border-color: #007acc;
+}
+
+.debug-button {
+    background: #0e639c;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.debug-button:hover {
+    background: #1177bb;
+}
+
+.debug-button:active {
+    transform: translateY(1px);
+}
+
+/* Результат */
+.result-panel {
+    background: #1e1e1e;
+    padding: 30px;
+    border-top: 1px solid #0e639c;
+}
+
+.result-panel.hidden {
+    display: none;
+}
+
+.success-message {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.success-message i {
+    font-size: 60px;
+    color: #73c991;
+    margin-bottom: 20px;
+}
+
+.success-message h3 {
+    color: #73c991;
+    margin-bottom: 15px;
+}
+
+.correct-code {
+    background: #2d2d2d;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 15px 0;
+    text-align: left;
+    font-family: 'Consolas', monospace;
+    border-left: 4px solid #73c991;
+}
+
+.next-button {
+    background: #73c991;
+    color: #1e1e1e;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.next-button:hover {
+    background: #8cd6a7;
+    transform: translateY(-2px);
+}
+
+/* Статус бар */
+.status-bar {
+    background: #007acc;
+    padding: 6px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: white;
+}
+
+#bug-count {
+    background: #f14c4c;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Подсказки */
+.tooltip {
+    position: absolute;
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    z-index: 1000;
+    max-width: 250px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    border-left: 3px solid #007acc;
+}
+
+/* Адаптивность */
+@media (max-width: 900px) {
+    .vscode-container {
+        height: 800px;
+    }
+    
+    .sidebar {
+        width: 200px;
+    }
+}
+
+@media (max-width: 700px) {
+    .vscode-container {
+        flex-direction: column;
+        height: auto;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .explorer, .debug-panel {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .editor {
+        flex-direction: column;
+    }
+    
+    .line-numbers {
+        display: flex;
+        padding: 5px;
+        background: #252526;
+    }
+    
+    .line-numbers span {
+        padding: 0 10px;
+    }
+}
+.main-area {
+    overflow-y: auto; /* Теперь можно скроллить */
+    max-height: calc(90vh - 60px);
+}
+.vscode-container {
+    max-height: 90vh; /* Не больше 90% экрана */
+}
+body {
+    align-items: flex-start; /* Контент сверху, не по центру */
+}
+#debug-btn {
+    margin-top: auto; /* Автоматический отступ сверху */
+}
+   

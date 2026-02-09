@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug English - Level 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .vscode-container {
+            width: 100%;
+            max-width: 1000px;
+            background: #252526;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+            max-height: 90vh;
+        }
+        
+        .sidebar {
+            width: 200px;
+            background: #333333;
+            padding: 15px;
+            flex-shrink: 0;
+        }
+        
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            max-height: calc(90vh - 60px);
+        }
+        
+        .editor {
+            padding: 20px;
+            background: #1e1e1e;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            border-bottom: 1px solid #333;
+            flex-shrink: 0;
+        }
+        
+        .editor pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        
+        .fix-panel {
+            background: #252526;
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .fix-panel h3 {
+            color: #cccccc;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .bug-item {
+            margin-bottom: 25px;
+            flex-shrink: 0;
+        }
+        
+        .bug-item label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #d4d4d4;
+            font-weight: 500;
+        }
+        
+        .bug-item select {
+            width: 100%;
+            padding: 12px 15px;
+            background: #3c3c3c;
+            color: #d4d4d4;
+            border: 2px solid #555;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        
+        .bug-item select:focus {
+            outline: none;
+            border-color: #007acc;
+            box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.3);
+        }
+        
+        #debug-btn {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: auto;
+            transition: all 0.3s;
+            flex-shrink: 0;
+            position: sticky;
+            bottom: 0;
+            z-index: 100;
+        }
+        
+        #debug-btn:hover {
+            background: #1177bb;
+        }
+        
+        .result-panel {
+            background: #1e1e1e;
+            padding: 30px;
+            border-top: 3px solid #0e639c;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            text-align: center;
+        }
+        
+        .success-message i {
+            font-size: 60px;
+            color: #73c991;
+            margin-bottom: 20px;
+        }
+        
+        .next-button {
+            background: #73c991;
+            color: #1e1e1e;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .status-bar {
+            background: #007acc;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        #bug-count {
+            background: #f14c4c;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+        }
+        
+        .debug-panel {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+        }
+        
+        .problem {
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: #2a2d2e;
+            border-left: 3px solid #f14c4c;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px;
+            }
+            
+            .vscode-container {
+                max-height: 95vh;
+            }
+            
+            #debug-btn {
+                padding: 18px;
+                font-size: 17px;
+            }
+            
+            .bug-item select {
+                padding: 14px;
+                font-size: 16px;
+            }
+        }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="vscode-container">
+        <div style="padding: 15px; background: #2d2d2d; border-bottom: 1px solid #444;">
+            <h2 style="margin: 0; color: #fff;">
+                <i class="fas fa-code"></i> Debug Your English - Level 1
+            </h2>
+            <p style="margin: 5px 0 0; color: #aaa; font-size: 14px;">
+                Fix bugs in JavaScript code while learning English programming terms
+            </p>
+        </div>
+        
+        <div class="content-wrapper">
+            <div class="sidebar">
+                <div class="explorer">
+                    <h3><i class="far fa-folder"></i> ENGLISH_DEBUG</h3>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li style="padding: 8px 12px; background: #2a2d2e; border-radius: 4px; margin-bottom: 5px;">
+                            <i class="far fa-file-code" style="color: #73c991;"></i> variables.js
+                        </li>
+                        <li style="padding: 8px 12px; border-radius: 4px; margin-bottom: 5px; opacity: 0.6;">
+                            <i class="far fa-file-code"></i> functions.js
+                        </li>
+                        <li style="padding: 8px 12px; border-radius: 4px; opacity: 0.6;">
+                            <i class="far fa-file-code"></i> comments.js
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="debug-panel">
+                    <h3><i class="fas fa-bug"></i> PROBLEMS</h3>
+                    <div id="problems-list" style="margin-top: 10px;">
+                        <div class="problem">
+                            <span style="color: #3794ff; font-weight: bold;">Line 2:</span> SyntaxError: Missing semicolon
+                        </div>
+                        <div class="problem">
+                            <span style="color: #3794ff; font-weight: bold;">Line 3:</span> TypeError: Invalid number format
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-area">
+                <div class="editor">
+                    <pre style="color: #d4d4d4;">
+<span style="color: #6a9955;">// BUGGY CODE - Fix the errors!</span>
+<span style="color: #9cdcfe;">let</span> <span style="color: #4fc1ff;">name</span> = <span style="color: #ce9178;">'John'</span>
+<span style="color: #9cdcfe;">var</span> <span style="color: #4fc1ff;">age</span> = <span style="color: #ff0000;">twenty five</span>;
+<span style="color: #9cdcfe;">const</span> <span style="color: #4fc1ff;">isProgrammer</span> = <span style="color: #569cd6;">true</span>
+
+<span style="color: #6a9955;">// HINT: Programmers use numbers without spaces</span>
+<span style="color: #6a9955;">// Подсказка: Программисты пишут числа без пробелов</span></pre>
+                </div>
+                
+                <div class="fix-panel">
+                    <h3><i class="fas fa-wrench"></i> FIX THE BUGS (2 bugs found)</h3>
+                    
+                    <div class="bug-item">
+                        <label>
+                            <i class="fas fa-exclamation-circle" style="color: #f14c4c;"></i>
+                            Bug 1: Line 2 - Missing semicolon
+                        </label>
+                        <select id="fix1">
+                            <option value="">-- Select how to fix this bug --</option>
+                            <option value="wrong">Remove this line completely</option>
+                            <option value="wrong">Add a comma (,) at the end</option>
+                            <option value="correct">Add a semicolon (;) at the end</option>
+                            <option value="wrong">Change 'let' to 'var'</option>
+                        </select>
+                    </div>
+                    
+                    <div class="bug-item">
+                        <label>
+                            <i class="fas fa-exclamation-circle" style="color: #f14c4c;"></i>
+                            Bug 2: Line 3 - Wrong number format
+                        </label>
+                        <select id="fix2">
+                            <option value="">-- Select how to fix this bug --</option>
+                            <option value="wrong">"twenty-five" (with hyphen)</option>
+                            <option value="wrong">"twenty five" (as string)</option>
+                            <option value="correct">25 (just digits, no quotes)</option>
+                            <option value="wrong">'25' (as string with quotes)</option>
+                        </select>
+                    </div>
+                    
+                    <button id="debug-btn">
+                        <i class="fas fa-play"></i> RUN DEBUG
+                    </button>
+                    
+                    <div id="result" class="result-panel hidden">
+                        <div class="success-message">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>DEBUG SUCCESSFUL!</h3>
+                            <p style="margin: 15px 0;">All bugs fixed! Correct code:</p>
+                            <pre style="background: #2d2d2d; padding: 15px; border-radius: 5px; text-align: left; color: #73c991;">
+let name = 'John';
+var age = 25;
+const isProgrammer = true;</pre>
+                            
+                            <div style="background: #2a2d2e; padding: 20px; border-radius: 5px; margin: 20px 0; text-align: left;">
+                                <h4 style="color: #73c991; margin-bottom: 10px;">
+                                    <i class="fas fa-graduation-cap"></i> English Lesson Learned:
+                                </h4>
+                                <p><strong>Programming Rule:</strong> In code and documentation, numbers are ALWAYS written as digits (25), not words (twenty five).</p>
+                                <p><strong>Why?</strong> Code is international. Digits are understood by everyone, regardless of language.</p>
+                                <p><strong>New Vocabulary:</strong></p>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Debug</strong> = find and fix errors</li>
+                                    <li><strong>Syntax</strong> = rules of the language</li>
+                                    <li><strong>Semicolon</strong> = ; (ends statements in many languages)</li>
+                                </ul>
+                            </div>
+                            
+                            <button id="next-level" class="next-button">
+                                <i class="fas fa-arrow-right"></i> CONTINUE TO LEVEL 2
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <span><i class="fas fa-file-code"></i> variables.js</span>
+            <span>JavaScript</span>
+            <span id="bug-count">2 bugs remaining</span>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const debugBtn = document.getElementById('debug-btn');
+            const nextLevelBtn = document.getElementById('next-level');
+            const resultPanel = document.getElementById('result');
+            const bugCount = document.getElementById('bug-count');
+            const fix1 = document.getElementById('fix1');
+            const fix2 = document.getElementById('fix2');
+            
+            function updateBugCount(count) {
+                if (bugCount) {
+                    bugCount.textContent = `${count} bug${count !== 1 ? 's' : ''} remaining`;
+                }
+            }
+            
+            debugBtn.addEventListener('click', function() {
+                const fix1Value = fix1.value;
+                const fix2Value = fix2.value;
+                
+                if (!fix1Value || !fix2Value) {
+                    alert("Please select fixes for both bugs!");
+                    return;
+                }
+                
+                let correct = 0;
+                if (fix1Value === 'correct') correct++;
+                if (fix2Value === 'correct') correct++;
+                
+                const bugsLeft = 2 - correct;
+                updateBugCount(bugsLeft);
+                
+                if (fix1Value === 'correct') {
+                    fix1.style.borderColor = '#73c991';
+                } else if (fix1Value === 'wrong') {
+                    fix1.style.borderColor = '#f14c4c';
+                }
+                
+                if (fix2Value === 'correct') {
+                    fix2.style.borderColor = '#73c991';
+                } else if (fix2Value === 'wrong') {
+                    fix2.style.borderColor = '#f14c4c';
+                }
+                
+                if (correct === 2) {
+                    debugBtn.innerHTML = '<i class="fas fa-check"></i> ALL BUGS FIXED';
+                    debugBtn.style.background = '#73c991';
+                    debugBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        resultPanel.classList.remove('hidden');
+                        resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 800);
+                    
+                } else {
+                    debugBtn.style.background = '#f14c4c';
+                    debugBtn.innerHTML = '<i class="fas fa-times"></i> TRY AGAIN';
+                    
+                    setTimeout(() => {
+                        debugBtn.style.background = '#0e639c';
+                        debugBtn.innerHTML = '<i class="fas fa-play"></i> RUN DEBUG';
+                    }, 1000);
+                    
+                    alert(`Found ${correct}/2 correct fixes. ${bugsLeft} bug(s) remaining!`);
+                }
+            });
+            
+            if (nextLevelBtn) {
+                nextLevelBtn.addEventListener('click', function() {
+                    alert("Next level: Functions in English\n\nIn the full version, this would load Level 2.");
+                });
+            }
+            
+            updateBugCount(2);
+        });
+    </script>
+</body>
+</html>
